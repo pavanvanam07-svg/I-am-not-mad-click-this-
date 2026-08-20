@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SHRUSTHI JADHAVAR 🚨</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #160b12,
+        #3b1020,
+        #170b18
+    );
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.box {
+
+    width: 90%;
+    max-width: 430px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    padding: 30px 20px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 30px rgba(255,0,70,0.25);
+
+}
+
+.warning {
+
+    font-size: 55px;
+
+    animation: blink 1s infinite;
+
+}
+
+@keyframes blink {
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+h1 {
+
+    color: #ff365f;
+
+    font-size: 27px;
+
+    margin: 10px 0;
+
+    text-shadow:
+        0 0 15px #ff1744;
+
+}
+
+h2 {
+
+    font-size: 17px;
+
+    letter-spacing: 2px;
+
+    color: #ddd;
+
+}
+
+#result {
+
+    margin: 25px 0;
+
+    min-height: 170px;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+}
+
+button {
+
+    border: none;
+
+    padding: 14px 20px;
+
+    margin: 8px;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+#start {
+
+    background: #ff365f;
+
+    color: white;
+
+    box-shadow:
+        0 5px 20px rgba(255,0,70,0.4);
+
+}
+
+#sorry {
+
+    background: white;
+
+    color: #ff365f;
+
+}
+
+#innocent {
+
+    background: white;
+
+    color: #222;
+
+}
+
+.hidden {
+
+    display: none;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+    <div class="warning">
+        🚨
+    </div>
+
+
+    <h1>
+        SHRUSTHI JADHAVAR
+    </h1>
+
+
+    <h2>
+        IMPORTANT NOTICE
+    </h2>
+
+
+    <div id="result">
+
+        Your case has officially been opened. 😤
+
+        <br><br>
+
+        Click below to find out why.
+
+    </div>
+
+
+    <button
+        id="start"
+        onclick="startCase()">
+
+        OPEN THE CASE 🔍
+
+    </button>
+
+
+    <button
+        id="sorry"
+        class="hidden"
+        onclick="sorry()">
+
+        I'M SORRY 🥺
+
+    </button>
+
+
+    <button
+        id="innocent"
+        class="hidden">
+
+        I DID NOTHING 😇
+
+    </button>
+
+
+</div>
+
+
+
+<script>
+
+
+const result =
+document.getElementById("result");
+
+
+const start =
+document.getElementById("start");
+
+
+const sorryButton =
+document.getElementById("sorry");
+
+
+const innocentButton =
+document.getElementById("innocent");
+
+
+
+function startCase() {
+
+
+    start.style.display = "none";
+
+
+    result.innerHTML =
+        "🔍 Investigating SHRUSTHI JADHAVAR...";
+
+
+    setTimeout(function() {
+
+        result.innerHTML =
+            "📂 Opening complaint file...";
+
+    }, 1500);
+
+
+    setTimeout(function() {
+
+        result.innerHTML =
+            "🚨 Evidence found...";
+
+    }, 3000);
+
+
+    setTimeout(function() {
+
+        showCharges();
+
+    }, 4500);
+
+}
+
+
+
+function showCharges() {
+
+
+    result.innerHTML = `
+
+        🚨 <b>CHARGES FOUND</b> 🚨
+
+        <br><br>
+
+        ❌ Made Pawan angry —
+        <b>YES</b>
+
+        <br>
+
+        ❌ Annoyed him —
+        <b>DEFINITELY</b>
+
+        <br>
+
+        ❌ Pretended nothing happened —
+        <b>YES</b>
+
+        <br>
+
+        ❌ Proper apology received —
+        <b>0%</b>
+
+        <br><br>
+
+        <b>
+        What do you have to say for yourself? 😤
+        </b>
+
+    `;
+
+
+    sorryButton.classList.remove("hidden");
+
+    innocentButton.classList.remove("hidden");
+
+}
+
+
+
+function moveButton() {
+
+
+    const buttonWidth =
+        innocentButton.offsetWidth;
+
+
+    const buttonHeight =
+        innocentButton.offsetHeight;
+
+
+    const maxX =
+        window.innerWidth -
+        buttonWidth -
+        20;
+
+
+    const maxY =
+        window.innerHeight -
+        buttonHeight -
+        20;
+
+
+    const x =
+        Math.max(
+            10,
+            Math.random() * maxX
+        );
+
+
+    const y =
+        Math.max(
+            10,
+            Math.random() * maxY
+        );
+
+
+    innocentButton.style.position =
+        "fixed";
+
+
+    innocentButton.style.left =
+        x + "px";
+
+
+    innocentButton.style.top =
+        y + "px";
+
+}
+
+
+
+/* Computer */
+
+innocentButton.addEventListener(
+    "mouseenter",
+    moveButton
+);
+
+
+
+/* Phone */
+
+innocentButton.addEventListener(
+    "touchstart",
+    function(event) {
+
+        event.preventDefault();
+
+        moveButton();
+
+    }
+);
+
+
+
+function sorry() {
+
+
+    result.innerHTML = `
+
+        🤔 <b>APOLOGY RECEIVED</b>
+
+        <br><br>
+
+        Processing apology...
+
+    `;
+
+
+    sorryButton.style.display =
+        "none";
+
+
+    innocentButton.style.display =
+        "none";
+
+
+    setTimeout(function() {
+
+
+        result.innerHTML = `
+
+            ⚠️
+            <b>APOLOGY UNDER REVIEW</b>
+            ⚠️
+
+            <br><br>
+
+            Pawan is still angry. 😤
+
+            <br><br>
+
+            But the court has decided...
+
+            <br><br>
+
+            <b>
+            SHRUSTHI JADHAVAR
+            </b>
+
+            <br>
+
+            You are officially
+            <b>ON PROBATION.</b> 😂
+
+            <br><br>
+
+            Case Status:
+
+            <br>
+
+            🟡
+            <b>NOT FORGIVEN YET</b>
+
+            <br><br>
+
+            Don't worry...
+
+            <br>
+
+            Maybe you'll be forgiven. 😏
+
+        `;
+
+
+    }, 2000);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
